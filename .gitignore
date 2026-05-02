@@ -1,0 +1,24 @@
+# Terraform local state and plugins
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+
+# Terraform variables (Very Important to ignore)
+*.tfvars
+*.tfvars.json
+
+# Local environment files
+.env
+.env.*
+
+# SSH Keys (Safety first)
+*.pem
+id_rsa
+id_rsa.pub
+
+# Ansible
+*.retry
+
+# Documentation & Guides
+Automated_Infrastructure_Implementation_Guide.docx

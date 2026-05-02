@@ -1,0 +1,33 @@
+---
+- name: Setup Laravel with Docker
+  hosts: web_servers
+  become: true
+  tasks:
+    - name: Install Docker and Docker Compose
+      apt:
+        name: 
+          - docker.io
+          - docker-compose-v2
+        state: present
+        update_cache: yes
+
+    - name: Ensure Docker service is running
+      service:
+        name: docker
+        state: started
+        enabled: yes
+
+    - name: Create App Directory
+      file:
+        path: /var/www/laravel
+        state: directory
+        owner: ubuntu
+        group: ubuntu
+
+    - name: Copy Docker Compose file
+      copy:
+        src: ../docker/docker-compose.yml
+        dest: /var/www/laravel/docker-compose.yml
+
+    - name: Run Docker Containers
+      shell: docker compose -f /var/www/laravel/docker-compose.yml up -d
